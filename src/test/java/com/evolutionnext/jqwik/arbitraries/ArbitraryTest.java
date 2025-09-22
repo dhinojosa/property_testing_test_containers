@@ -11,7 +11,9 @@ public class ArbitraryTest {
 
     public Arbitrary<StudentId> createStudentId() {
         IntegerArbitrary integers = Arbitraries.integers().between(0, 999);
-        return integers.flatMap(first -> integers.map(last -> String.format("%04d-%04d", first, last))).map(StudentId::new);
+        return integers.flatMap(first ->
+            integers.map(last ->
+                String.format("%04d-%04d", first, last))).map(StudentId::new);
     }
 
     public Arbitrary<Student> createStudent() {
@@ -22,7 +24,6 @@ public class ArbitraryTest {
         );
     }
 
-
     public Arbitrary<Student> createStudentNamed(String name) {
         return createStudent().map(s -> new Student(s.id(), s.studentId(), name, s.lastName()));
     }
@@ -30,7 +31,8 @@ public class ArbitraryTest {
 
     @Provide
     public Arbitrary<Student> createStudentsWithPercentageNamedSteve() {
-        return Arbitraries.integers().between(1, 100).flatMap(number -> Arbitraries.frequencyOf(
+        return Arbitraries.integers().between(1, 100)
+            .flatMap(number -> Arbitraries.frequencyOf(
             Tuple.of(number, createStudentNamed("Steve")),
             Tuple.of(100 - number, createStudent())
         ));

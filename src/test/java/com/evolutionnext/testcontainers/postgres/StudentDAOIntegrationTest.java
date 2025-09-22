@@ -26,7 +26,7 @@ public class StudentDAOIntegrationTest {
     @Container
     private static final PostgreSQLContainer<?> postgreSQLContainer =
         new PostgreSQLContainer<>("postgres:14.5")
-        .withDatabaseName("school");
+            .withDatabaseName("school");
 
     @BeforeAll
     static void setUp() {
@@ -160,8 +160,6 @@ public class StudentDAOIntegrationTest {
     }
 
 
-
-
     @AfterEach
     void tearDown() throws SQLException {
         postgreSQLStudentDAO.deleteAll();
@@ -169,6 +167,6 @@ public class StudentDAOIntegrationTest {
 
     @AfterAll
     static void afterAll() {
-//        postgreSQLContainer.close();
+        postgreSQLContainer.close();
     }
 }
