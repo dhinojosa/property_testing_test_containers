@@ -1,4 +1,4 @@
-package com.evolutionnext.jqwik.arbitraries;
+package com.evolutionnext.jqwik.basic;
 
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
