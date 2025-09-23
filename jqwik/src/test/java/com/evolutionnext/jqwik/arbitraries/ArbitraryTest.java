@@ -1,7 +1,7 @@
 package com.evolutionnext.jqwik.arbitraries;
 
-import com.evolutionnext.testcontainers.models.Student;
-import com.evolutionnext.testcontainers.models.StudentId;
+import com.evolutionnext.jqwik.models.Student;
+import com.evolutionnext.jqwik.models.StudentId;
 import net.jqwik.api.*;
 import net.jqwik.api.arbitraries.IntegerArbitrary;
 

@@ -1,6 +1,6 @@
 package com.evolutionnext.jqwik.arbitraries;
 
-import com.github.javafaker.Faker;
+import net.datafaker.Faker;
 import net.jqwik.api.*;
 import net.jqwik.api.statistics.Histogram;
 import net.jqwik.api.statistics.Statistics;

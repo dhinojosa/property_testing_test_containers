@@ -7,9 +7,9 @@ import org.apache.kafka.common.serialization.IntegerSerializer;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.containers.KafkaContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import java.util.List;
@@ -22,7 +22,7 @@ public class KafkaIntegrationTest {
 
     @Container
     private static final KafkaContainer kafka =
-        new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:7.6.1"));
+        new KafkaContainer(DockerImageName.parse("apache/kafka:4.1.0"));
 
     @Test
     void testProduceAndConsumer() throws InterruptedException {
